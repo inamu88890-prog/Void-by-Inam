@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW M5 Competition - Ultimate Driving Machine</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1c69d4;
+            border-radius: 5px;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-size: 60px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(45deg, #1c69d4, #00d4ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .loader-bar {
+            width: 300px;
+            height: 4px;
+            background: #222;
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #1c69d4, #00d4ff);
+            width: 0%;
+            animation: loadProgress 2s ease-out forwards;
+        }
+
+        @keyframes loadProgress {
+            to { width: 100%; }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 80px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #fff, #1c69d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #1c69d4;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1c69d4;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-contact {
+            background: linear-gradient(45deg, #1c69d4, #00d4ff);
+            padding: 12px 30px;
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(28, 105, 212, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 100px;
+            left: 80px;
+            max-width: 700px;
+            z-index: 10;
+            animation: slideUp 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #1c69d4;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 90px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #1c69d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: #1c69d4;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #1c69d4, #00d4ff);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(28, 105, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(28, 105, 212, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* Color Selector */
+        .color-selector {
+            position: absolute;
+            top: 50%;
+            right: 80px;
+            transform: translateY(-50%);
+            z-index: 100;
+            animation: slideLeft 1s ease-out 0.8s backwards;
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translate(50px, -50%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(0, -50%);
+            }
+        }
+
+        .color-selector-title {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #888;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            margin-bottom: 30px;
+        }
+
+        .color-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .color-option:hover::before,
+        .color-option.active::before {
+            width: 70px;
+            height: 70px;
+        }
+
+        .color-option.active {
+            border-color: #fff;
+        }
+
+        /* View Controls */
+        .view-controls {
+            position: absolute;
+            bottom: 40px;
+            right: 80px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(28, 105, 212, 0.3);
+            border-color: #1c69d4;
+            transform: translateY(-3px);
+        }
+
+        .control-btn.active {
+            background: #1c69d4;
+            border-color: #1c69d4;
+        }
+
+        /* Specifications Section */
+        .specs-section {
+            padding: 150px 80px;
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .specs-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, #1c69d4 50%, transparent 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #1c69d4;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 60px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .spec-card {
+            background: linear-gradient(135deg, rgba(28, 105, 212, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(28, 105, 212, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(28, 105, 212, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-10px);
+            border-color: #1c69d4;
+            box-shadow: 0 20px 60px rgba(28, 105, 212, 0.3);
+        }
+
+        .spec-card:hover::before {
+            opacity: 1;
+        }
+
+        .spec-icon {
+            font-size: 48px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .spec-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .spec-value {
+            font-size: 42px;
+            font-weight: 900;
+            color: #1c69d4;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .spec-description {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 150px 80px;
+            background: #000;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #1c69d4 0%, #00d4ff 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-image::before {
+            content: '🏎️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            opacity: 0.3;
+        }
+
+        .feature-content h3 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            color: #aaa;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .feature-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+            color: #ddd;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1c69d4;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 150px 80px;
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 60px auto 0;
+        }
+
+        .gallery-item {
+            height: 350px;
+            background: linear-gradient(135deg, #1c69d4 0%, #00d4ff 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(28, 105, 212, 0.4);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+
+        /* Footer */
+        footer {
+            padding: 80px 80px 40px;
+            background: #000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #1c69d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-description {
+            color: #888;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #1c69d4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-bottom a {
+            color: #1c69d4;
+            text-decoration: none;
+        }
+
+        .designer-credit {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 3px;
+            background: #fff;
+            transition: all 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 20px 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-content {
+                left: 40px;
+                bottom: 80px;
+                max-width: 500px;
+            }
+
+            .hero-title {
+                font-size: 60px;
+            }
+
+            .color-selector {
+                right: 40px;
+            }
+
+            .specs-section,
+            .features-section,
+            .gallery-section,
+            footer {
+                padding: 80px 40px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .color-selector {
+                flex-direction: row;
+                top: auto;
+                bottom: 20px;
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .color-selector-title {
+                writing-mode: horizontal-tb;
+                margin-bottom: 0;
+                margin-right: 20px;
+            }
+
+            .color-options {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-logo">BMW M5</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+        <div class="loader-text">LOADING PERFORMANCE</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">BMW</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#specs">Specs</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+        <a href="mailto:inamu3174@gmail.com" class="nav-contact">Contact</a>
+        <div class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div id="canvas-container"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">Competition Model</div>
+            <h1 class="hero-title">BMW M5</h1>
+            <p class="hero-description">
+                The icon of high-performance luxury sedans. Born on the racetrack, 
+                refined for the road. Pure adrenaline in every curve.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">625</div>
+                    <div class="stat-label">Horsepower</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2.9</div>
+                    <div class="stat-label">0-60 MPH (sec)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">190</div>
+                    <div class="stat-label">Top Speed (MPH)</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#specs" class="btn-primary">Explore Specs</a>
+                <a href="#gallery" class="btn-secondary">View Gallery</a>
+            </div>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="color-selector">
+            <div class="color-selector-title">COLORS</div>
+            <div class="color-options">
+                <div class="color-option active" style="background: #1a1a1a;" data-color="#1a1a1a" title="Black Sapphire"></div>
+                <div class="color-option" style="background: #c0c0c0;" data-color="#c0c0c0" title="Donington Grey"></div>
+                <div class="color-option" style="background: #ffffff;" data-color="#ffffff" title="Alpine White"></div>
+                <div class="color-option" style="background: #003d82;" data-color="#003d82" title="Marina Bay Blue"></div>
+                <div class="color-option" style="background: #8b0000;" data-color="#8b0000" title="Imola Red"></div>
+            </div>
+        </div>
+
+        <!-- View Controls -->
+        <div class="view-controls">
+            <button class="control-btn" id="autoRotate">Auto Rotate</button>
+            <button class="control-btn" id="resetView">Reset View</button>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specs-section" id="specs">
+        <div class="section-header">
+            <div class="section-subtitle">Performance Data</div>
+            <h2 class="section-title">Technical Excellence</h2>
+        </div>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-icon">⚡</div>
+                <div class="spec-title">Engine</div>
+                <div class="spec-value">4.4L</div>
+                <div class="spec-description">
+                    V8 Twin-Turbocharged engine delivering unmatched performance 
+                    with M TwinPower Turbo technology.
+                </div>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon">🏁</div>
+                <div class="spec-title">Power Output</div>
+                <div class="spec-value">625 HP</div>
+                <div class="spec-description">
+                    Maximum horsepower at 6,000 RPM with 553 lb-ft of torque 
+                    for explosive acceleration.
+                </div>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon">⚙️</div>
+                <div class="spec-title">Transmission</div>
+                <div class="spec-value">8-Speed</div>
+                <div class="spec-description">
+                    M Steptronic automatic transmission with Drivelogic 
+                    for lightning-fast gear changes.
+                </div>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon">🎯</div>
+                <div class="spec-title">Acceleration</div>
+                <div class="spec-value">2.9s</div>
+                <div class="spec-description">
+                    0-60 MPH in just 2.9 seconds with Launch Control, 
+                    rivaling pure sports cars.
+                </div>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon">🚀</div>
+                <div class="spec-title">Top Speed</div>
+                <div class="spec-value">190</div>
+                <div class="spec-description">
+                    Electronically limited top speed of 190 MPH 
+                    (305 km/h) with M Driver's Package.
+                </div>
+            </div>
+
+            <div class="spec-card">
+                <div class="spec-icon">🔄</div>
+                <div class="spec-title">Drive System</div>
+                <div class="spec-value">AWD</div>
+                <div class="spec-description">
+                    M xDrive all-wheel drive with rear-biased setup 
+                    for ultimate control and dynamics.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="features-grid">
+            <div class="feature-image"></div>
+            <div class="feature-content">
+                <h3>Designed for Performance</h3>
+                <p>
+                    The BMW M5 Competition represents the pinnacle of M performance, 
+                    combining race-bred technology with luxurious comfort. Every detail 
+                    has been engineered for one purpose: pure driving excitement.
+                </p>
+                <ul class="feature-list">
+                    <li>M Carbon ceramic brakes for superior stopping power</li>
+                    <li>Adaptive M suspension with electronically controlled dampers</li>
+                    <li>M Sport exhaust system with adjustable sound control</li>
+                    <li>Carbon fiber roof for reduced weight and lower center of gravity</li>
+                    <li>M differential for optimal power distribution</li>
+                </ul>
+                <a href="#" class="btn-primary">Learn More</a>
+            </div>
+        </div>
+
+        <div class="features-grid" style="margin-top: 100px;">
+            <div class="feature-content">
+                <h3>Luxury Meets Technology</h3>
+                <p>
+                    Step inside and experience a cockpit designed around the driver. 
+                    Premium materials, cutting-edge technology, and M-specific touches 
+                    create an environment where performance and luxury unite.
+                </p>
+                <ul class="feature-list">
+                    <li>M Sport seats with heating and ventilation</li>
+                    <li>12.3" digital instrument cluster with M-specific displays</li>
+                    <li>Head-up display with M View for track information</li>
+                    <li>Harman Kardon surround sound system</li>
+                    <li>Ambient lighting with multiple color options</li>
+                </ul>
+                <a href="#" class="btn-primary">Discover Interior</a>
+            </div>
+            <div class="feature-image"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <div class="section-subtitle">Visual Experience</div>
+            <h2 class="section-title">Gallery</h2>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">BMW M5</div>
+                <p class="footer-description">
+                    The ultimate expression of performance luxury. 
+                    Experience the thrill of M Power combined with 
+                    uncompromising comfort and cutting-edge technology.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#specs">Specifications</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Models</h4>
+                <ul class="footer-links">
+                    <li><a href="#">M5 Sedan</a></li>
+                    <li><a href="#">M5 Competition</a></li>
+                    <li><a href="#">M5 CS</a></li>
+                    <li><a href="#">Customize</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:inamu3174@gmail.com">Email Us</a></li>
+                    <li><a href="#">Find a Dealer</a></li>
+                    <li><a href="#">Book Test Drive</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 BMW M5. All rights reserved.</p>
+            <p class="designer-credit">
+                Designed by <a href="mailto:inamu3174@gmail.com">Inam Ul Haq</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Three.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 2500);
+        });
+
+        // Navigation Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Three.js Scene Setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000);
+        scene.fog = new THREE.Fog(0x000000, 10, 50);
+
+        const camera = new THREE.PerspectiveCamera(
+            50,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+        camera.position.set(6, 2.5, 6);
+
+        const renderer = new THREE.WebGLRenderer({ 
+            antialias: true,
+            alpha: true 
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.3;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // OrbitControls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2.1;
+        controls.minDistance = 4;
+        controls.maxDistance = 12;
+        controls.enablePan = false;
+
+        // Lighting System
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        keyLight.position.set(10, 15, 10);
+        keyLight.castShadow = true;
+        keyLight.shadow.camera.left = -15;
+        keyLight.shadow.camera.right = 15;
+        keyLight.shadow.camera.top = 15;
+        keyLight.shadow.camera.bottom = -15;
+        keyLight.shadow.mapSize.width = 4096;
+        keyLight.shadow.mapSize.height = 4096;
+        keyLight.shadow.bias = -0.0001;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0x4a90e2, 0.6);
+        fillLight.position.set(-10, 10, -10);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.SpotLight(0x00d4ff, 0.8);
+        rimLight.position.set(-5, 8, -10);
+        rimLight.angle = Math.PI / 6;
+        rimLight.penumbra = 0.5;
+        scene.add(rimLight);
+
+        const accentLight1 = new THREE.PointLight(0x1c69d4, 0.5, 20);
+        accentLight1.position.set(5, 2, 5);
+        scene.add(accentLight1);
+
+        const accentLight2 = new THREE.PointLight(0x00d4ff, 0.5, 20);
+        accentLight2.position.set(-5, 2, -5);
+        scene.add(accentLight2);
+
+        // Ground with Reflection Effect
+        const groundGeometry = new THREE.PlaneGeometry(100, 100);
+        const groundMaterial = new THREE.MeshStandardMaterial({
+            color: 0x0a0a0a,
+            roughness: 0.6,
+            metalness: 0.4
+        });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Grid Helper
+        const gridHelper = new THREE.GridHelper(100, 100, 0x1c69d4, 0x1a1a1a);
+        gridHelper.material.opacity = 0.15;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+
+        // Enhanced Car Model
+        let car;
+        function createEnhancedCar() {
+            car = new THREE.Group();
+
+            // Materials
+            const bodyMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.95,
+                roughness: 0.15,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1
+            });
+
+            const chromeMaterial = new THREE.MeshStandardMaterial({
+                color: 0xcccccc,
+                metalness: 1.0,
+                roughness: 0.1
+            });
+
+            const glassMaterial = new THREE.MeshPhysicalMaterial({
+                color: 0x88ccff,
+                metalness: 0.1,
+                roughness: 0,
+                transparent: true,
+                opacity: 0.25,
+                transmission: 0.9,
+                clearcoat: 1.0
+            });
+
+            const carbonMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.8,
+                roughness: 0.3
+            });
+
+            // Main Body
+            const bodyGeometry = new THREE.BoxGeometry(4.5, 1.1, 2);
+            const bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            bodyMesh.position.y = 0.8;
+            bodyMesh.castShadow = true;
+            car.add(bodyMesh);
+
+            // Cabin/Roof
+            const cabinGeometry = new THREE.BoxGeometry(2.2, 0.9, 1.8);
+            const cabinMesh = new THREE.Mesh(cabinGeometry, bodyMaterial);
+            cabinMesh.position.set(-0.3, 1.75, 0);
+            cabinMesh.castShadow = true;
+            car.add(cabinMesh);
+
+            // Hood
+            const hoodGeometry = new THREE.BoxGeometry(1.8, 0.35, 2);
+            const hoodMesh = new THREE.Mesh(hoodGeometry, bodyMaterial);
+            hoodMesh.position.set(2, 1.15, 0);
+            hoodMesh.castShadow = true;
+            car.add(hoodMesh);
+
+            // Carbon Fiber Roof
+            const roofGeometry = new THREE.BoxGeometry(2.2, 0.05, 1.8);
+            const roofMesh = new THREE.Mesh(roofGeometry, carbonMaterial);
+            roofMesh.position.set(-0.3, 2.25, 0);
+            car.add(roofMesh);
+
+            // Spoiler
+            const spoilerGeometry = new THREE.BoxGeometry(0.3, 0.15, 1.9);
+            const spoilerMesh = new THREE.Mesh(spoilerGeometry, carbonMaterial);
+            spoilerMesh.position.set(-2.2, 1.6, 0);
+            car.add(spoilerMesh);
+
+            // Windows
+            const windowPositions = [
+                { x: 0.6, y: 1.8, z: 0, rx: 0, ry: Math.PI/2, rz: 0, w: 1.8, h: 0.75 }, // Front
+                { x: -0.3, y: 1.75, z: 0.91, rx: 0, ry: 0, rz: 0, w: 1.6, h: 0.7 }, // Left
+                { x: -0.3, y: 1.75, z: -0.91, rx: 0, ry: 0, rz: 0, w: 1.6, h: 0.7 }, // Right
+                { x: -1.3, y: 1.8, z: 0, rx: 0, ry: Math.PI/2, rz: 0, w: 1.6, h: 0.75 } // Back
+            ];
+
+            windowPositions.forEach(pos => {
+                const windowGeometry = new THREE.PlaneGeometry(pos.w, pos.h);
+                const windowMesh = new THREE.Mesh(windowGeometry, glassMaterial);
+                windowMesh.position.set(pos.x, pos.y, pos.z);
+                windowMesh.rotation.set(pos.rx, pos.ry, pos.rz);
+                car.add(windowMesh);
+            });
+
+            // Wheels with detailed rims
+            const wheelPositions = [
+                [1.5, 0.45, 1.1],
+                [1.5, 0.45, -1.1],
+                [-1.4, 0.45, 1.1],
+                [-1.4, 0.45, -1.1]
+            ];
+
+            wheelPositions.forEach(pos => {
+                // Tire
+                const tireGeometry = new THREE.CylinderGeometry(0.45, 0.45, 0.35, 32);
+                const tireMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x1a1a1a,
+                    roughness: 0.9,
+                    metalness: 0.1
+                });
+                const tire = new THREE.Mesh(tireGeometry, tireMaterial);
+                tire.rotation.z = Math.PI / 2;
+                tire.position.set(pos[0], pos[1], pos[2]);
+                tire.castShadow = true;
+                car.add(tire);
+
+                // Outer Rim
+                const rimGeometry = new THREE.CylinderGeometry(0.38, 0.38, 0.4, 32);
+                const rim = new THREE.Mesh(rimGeometry, chromeMaterial);
+                rim.rotation.z = Math.PI / 2;
+                rim.position.set(pos[0], pos[1], pos[2]);
+                car.add(rim);
+
+                // Inner Rim Detail
+                const innerRimGeometry = new THREE.CylinderGeometry(0.25, 0.25, 0.42, 32);
+                const innerRim = new THREE.Mesh(innerRimGeometry, chromeMaterial);
+                innerRim.rotation.z = Math.PI / 2;
+                innerRim.position.set(pos[0], pos[1], pos[2]);
+                car.add(innerRim);
+
+                // Brake Disc
+                const brakeGeometry = new THREE.CylinderGeometry(0.32, 0.32, 0.05, 32);
+                const brakeMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x666666,
+                    metalness: 0.9,
+                    roughness: 0.4
+                });
+                const brake = new THREE.Mesh(brakeGeometry, brakeMaterial);
+                brake.rotation.z = Math.PI / 2;
+                brake.position.set(pos[0], pos[1], pos[2]);
+                car.add(brake);
+
+                // Brake Caliper (Blue M Sport)
+                const caliperGeometry = new THREE.BoxGeometry(0.15, 0.25, 0.1);
+                const caliperMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x1c69d4,
+                    metalness: 0.8,
+                    roughness: 0.3
+                });
+                const caliper = new THREE.Mesh(caliperGeometry, caliperMaterial);
+                caliper.position.set(pos[0], pos[1] - 0.15, pos[2] > 0 ? pos[2] - 0.25 : pos[2] + 0.25);
+                car.add(caliper);
+            });
+
+            // Headlights (LED)
+            const headlightGeometry = new THREE.SphereGeometry(0.18, 16, 16);
+            const headlightMaterial = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                emissive: 0xffffcc,
+                emissiveIntensity: 0.8,
+                metalness: 0.5,
+                roughness: 0.1
+            });
+
+            const leftHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+            leftHeadlight.position.set(2.8, 1, 0.7);
+            car.add(leftHeadlight);
+
+            const rightHeadlight = new THREE.Mesh(headlightGeometry, headlightMaterial);
+            rightHeadlight.position.set(2.8, 1, -0.7);
+            car.add(rightHeadlight);
+
+            // Headlight Glow
+            const headlightGlow1 = new THREE.PointLight(0xffffcc, 0.5, 5);
+            headlightGlow1.position.set(2.8, 1, 0.7);
+            car.add(headlightGlow1);
+
+            const headlightGlow2 = new THREE.PointLight(0xffffcc, 0.5, 5);
+            headlightGlow2.position.set(2.8, 1, -0.7);
+            car.add(headlightGlow2);
+
+            // Taillights
+            const taillightGeometry = new THREE.BoxGeometry(0.1, 0.3, 0.6);
+            const taillightMaterial = new THREE.MeshStandardMaterial({
+                color: 0xff0000,
+                emissive: 0xff0000,
+                emissiveIntensity: 0.6
+            });
+
+            const leftTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+            leftTaillight.position.set(-2.7, 1.1, 0.7);
+            car.add(leftTaillight);
+
+            const rightTaillight = new THREE.Mesh(taillightGeometry, taillightMaterial);
+            rightTaillight.position.set(-2.7, 1.1, -0.7);
+            car.add(rightTaillight);
+
+            // BMW Kidney Grille
+            const grilleGeometry = new THREE.BoxGeometry(0.15, 0.5, 0.65);
+            const grilleMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.6,
+                roughness: 0.4
+            });
+
+            const leftGrille = new THREE.Mesh(grilleGeometry, grilleMaterial);
+            leftGrille.position.set(2.8, 1.3, 0.35);
+            car.add(leftGrille);
+
+            const rightGrille = new THREE.Mesh(grilleGeometry, grilleMaterial);
+            rightGrille.position.set(2.8, 1.3, -0.35);
+            car.add(rightGrille);
+
+            // Side Mirrors
+            const mirrorGeometry = new THREE.BoxGeometry(0.15, 0.15, 0.25);
+            const mirrorMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.95,
+                roughness: 0.2
+            });
+
+            const leftMirror = new THREE.Mesh(mirrorGeometry, mirrorMaterial);
+            leftMirror.position.set(0.5, 1.9, 1.1);
+            car.add(leftMirror);
+
+            const rightMirror = new THREE.Mesh(mirrorGeometry, mirrorMaterial);
+            rightMirror.position.set(0.5, 1.9, -1.1);
+            car.add(rightMirror);
+
+            // Exhaust Pipes
+            const exhaustGeometry = new THREE.CylinderGeometry(0.08, 0.08, 0.3, 16);
+            const exhaustMaterial = new THREE.MeshStandardMaterial({
+                color: 0x444444,
+                metalness: 0.9,
+                roughness: 0.2
+            });
+
+            const exhaustPositions = [
+                [-2.6, 0.4, 0.6],
+                [-2.6, 0.4, 0.8],
+                [-2.6, 0.4, -0.6],
+                [-2.6, 0.4, -0.8]
+            ];
+
+            exhaustPositions.forEach(pos => {
+                const exhaust = new THREE.Mesh(exhaustGeometry, exhaustMaterial);
+                exhaust.rotation.z = Math.PI / 2;
+                exhaust.position.set(pos[0], pos[1], pos[2]);
+                car.add(exhaust);
+            });
+
+            // Undercarriage Details
+            const undercarriageGeometry = new THREE.BoxGeometry(4, 0.1, 1.8);
+            const undercarriageMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.3,
+                roughness: 0.8
+            });
+            const undercarriage = new THREE.Mesh(undercarriageGeometry, undercarriageMaterial);
+            undercarriage.position.y = 0.25;
+            car.add(undercarriage);
+
+            car.position.y = 0;
+            scene.add(car);
+
+            // Store materials for color changes
+            car.userData.bodyMaterial = bodyMaterial;
+            car.userData.bodyParts = [bodyMesh, cabinMesh, hoodMesh];
+        }
+
+        createEnhancedCar();
+
+        // Particles/Stars Background
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 100;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0x1c69d4,
+            transparent: true,
+            opacity: 0.8
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Animation Variables
+        let autoRotate = false;
+        let time = 0;
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            if (autoRotate && car) {
+                car.rotation.y += 0.003;
+            }
+
+            // Subtle floating animation
+            if (car) {
+                car.position.y = Math.sin(time) * 0.05;
+            }
+
+            // Particle rotation
+            particlesMesh.rotation.y += 0.0002;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Window Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Auto Rotate Control
+        document.getElementById('autoRotate').addEventListener('click', function() {
+            autoRotate = !autoRotate;
+            this.textContent = autoRotate ? 'Stop Rotation' : 'Auto Rotate';
+            this.classList.toggle('active');
+        });
+
+        // Reset View Control
+        document.getElementById('resetView').addEventListener('click', () => {
+            camera.position.set(6, 2.5, 6);
+            controls.target.set(0, 0, 0);
+            controls.update();
+            if (car) {
+                car.rotation.y = 0;
+            }
+        });
+
+        // Color Picker Functionality
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.color-option').forEach(opt => 
+                    opt.classList.remove('active')
+                );
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Get color value
+                const color = this.getAttribute('data-color');
+                
+                // Update car color
+                if (car && car.userData.bodyMaterial && car.userData.bodyParts) {
+                    car.userData.bodyMaterial.color.set(color);
+                }
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.spec-card, .feature-content, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Start Animation
+        animate();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
